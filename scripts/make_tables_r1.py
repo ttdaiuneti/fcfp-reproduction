@@ -135,17 +135,26 @@ def time_table(d):
 
 
 def dataset_table(d):
+    """Two panels side by side: Small, Medium and Large n left; Large r and gene expression right."""
+    def panel(groups):
+        rows = []
+        for gname, ds_list in groups:
+            rows.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{gname}}}}}")
+            for ds in ds_list:
+                X, y = load(ds); c = np.bincount(y)
+                rows.append(f"{NAME[ds]} & {len(y)} & {X.shape[1]} & {len(c)} & {c.min()}/{c.max()}")
+        return rows
+    left, right = panel(GROUPS[:3]), panel(GROUPS[3:])
+    n = max(len(left), len(right)); left += [""] * (n - len(left)); right += [""] * (n - len(right))
+    blank = " & & & &"
     lines = [r"\begin{minipage}{\linewidth}", r"\centering",
              r"\captionof{table}{Benchmark datasets. $n$: objects; $r=|C|$: conditional attributes; $m$: decision classes; min/max: smallest and largest class.}",
-             r"\label{tab:datasets}", r"\small", r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule",
-             r"Group & Dataset & $n$ & $r$ & $m$ & min/max \\", r"\midrule"]
-    for gi, (gname, ds_list) in enumerate(GROUPS):
-        for i, ds in enumerate(ds_list):
-            X, y = load(ds); c = np.bincount(y)
-            g = rf"\multirow{{{len(ds_list)}}}{{*}}{{{gname}}}" if i == 0 else ""
-            lines.append(f"{g} & {NAME[ds]} & {len(y)} & {X.shape[1]} & {len(c)} & {c.min()}/{c.max()}" + r" \\")
-        if gi < len(GROUPS) - 1:
-            lines.append(r"\midrule")
+             r"\label{tab:datasets}", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+             r"\begin{tabular}{@{}lrrrr@{\hspace{16pt}}lrrrr@{}}", r"\toprule",
+             r"Dataset & $n$ & $r$ & $m$ & min/max & Dataset & $n$ & $r$ & $m$ & min/max \\", r"\midrule"]
+    for a, b in zip(left, right):
+        a, b = a or blank, b or blank
+        lines.append(a + " & " + b + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{minipage}\par"]
     return "\n".join(lines) + "\n"
 

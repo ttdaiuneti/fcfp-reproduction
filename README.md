@@ -12,7 +12,7 @@ Every table and figure of the experimental section can be regenerated from the f
 | Path | Content |
 |------|---------|
 | `algorithms/engine.py` | Row-chunked evaluation of pairwise measures (memory O(n²) per subset, float32 for n > 6000) |
-| `algorithms/reducers_r1.py` | FCFP (Algorithms 1–2 of the paper), the confidence weights of Definition 2 (`knn_purity`), and the wrappers of the rough-set baselines |
+| `algorithms/reducers_r1.py` | FCFP (Algorithms 1–2 of the paper), the confidence weights of Definition 5 (`knn_purity`), and the wrappers of the rough-set baselines |
 | `algorithms/fcfp_variants.py` | FCFP with hybrid weights ω_α = α ω^(C) + (1 − α) ω^(B) |
 | `algorithms/*_Hu.py`, `*_Cornelis.py`, `*_Xia.py`, `*_Ji.py`, `*_Wang.py`, `rankers.py` | Baselines; see `BASELINES.md` |
 | `data/datasets/` | The 27 datasets as CSV files (last column = decision) |
