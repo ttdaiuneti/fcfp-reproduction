@@ -2,7 +2,7 @@
 
 Code, data and per-fold results for the paper
 
-> **Fixed-Confidence Fuzzy Purity: Monotone Confidence Weights for Fuzzy-Rough Attribute Reduction**
+> **Object-Weighted Fuzzy-Rough Attribute Reduction: Monotonicity Conditions and Counterexamples**
 > Pham Van Duong, Tran Thanh Dai, Nguyen Nhu Son
 
 Every table and figure of the experimental section can be regenerated from the files in `results/r1/` with the two scripts in `scripts/make_*`. The raw results can be regenerated with the experiment scripts listed below.
